@@ -4,52 +4,76 @@
 
 {% block content %}
 
-<section class="auth-section">
+<section class="login-page">
 
-    <div class="auth-container">
+    <div class="login-container">
 
-        <!-- Left Side -->
-        <div class="auth-info">
+        <!-- LEFT SIDE -->
 
-            <div class="auth-logo">
-                Skill<span>Exchange</span>
-            </div>
+        <div class="login-intro">
 
             <h1>
                 Welcome<br>
                 <span>back.</span>
             </h1>
 
-            <p>
+            <p class="login-description">
                 Continue your learning journey.
                 Connect with people, exchange skills,
                 and grow together.
             </p>
 
-            <div class="auth-points">
 
-                <div class="auth-point">
-                    <div class="point-number">01</div>
-                    <div>
-                        <strong>Learn</strong>
-                        <p>Discover skills from others.</p>
+            <div class="login-points">
+
+                <div class="login-point">
+
+                    <div class="point-number">
+                        01
                     </div>
+
+                    <div>
+                        <h3>Learn</h3>
+
+                        <p>
+                            Discover skills from others.
+                        </p>
+                    </div>
+
                 </div>
 
-                <div class="auth-point">
-                    <div class="point-number">02</div>
-                    <div>
-                        <strong>Teach</strong>
-                        <p>Share what you already know.</p>
+
+                <div class="login-point">
+
+                    <div class="point-number">
+                        02
                     </div>
+
+                    <div>
+                        <h3>Teach</h3>
+
+                        <p>
+                            Share what you already know.
+                        </p>
+                    </div>
+
                 </div>
 
-                <div class="auth-point">
-                    <div class="point-number">03</div>
-                    <div>
-                        <strong>Connect</strong>
-                        <p>Meet people with similar interests.</p>
+
+                <div class="login-point">
+
+                    <div class="point-number">
+                        03
                     </div>
+
+                    <div>
+                        <h3>Connect</h3>
+
+                        <p>
+                            Meet people with similar interests.
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
@@ -57,23 +81,22 @@
         </div>
 
 
-        <!-- Login Card -->
+        <!-- RIGHT SIDE -->
+
         <div class="login-card">
 
-            <div class="login-header">
+            <h2>
+                Welcome back
+            </h2>
 
-                <h2>Welcome back</h2>
-
-                <p>
-                    Login to your SkillExchange account
-                </p>
-
-            </div>
+            <p class="login-subtitle">
+                Login to your SkillExchange account
+            </p>
 
 
             <form method="POST">
 
-                <div class="form-group">
+                <div class="login-form-group">
 
                     <label for="email">
                         Email Address
@@ -90,7 +113,7 @@
                 </div>
 
 
-                <div class="form-group">
+                <div class="login-form-group">
 
                     <label for="password">
                         Password
@@ -106,25 +129,25 @@
 
                 </div>
 
-                <div class="forgot-password">
-                    <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
-                </div>
 
+                <div class="login-options">
 
-                <div class="form-options">
-
-                    <label class="remember">
+                    <label class="remember-me">
 
                         <input
                             type="checkbox"
                             name="remember"
                         >
 
-                        Remember me
+                        <span>
+                            Remember me
+                        </span>
 
                     </label>
 
-                    <a href="#">
+
+                    <a href="#"
+                       class="forgot-password">
                         Forgot password?
                     </a>
 
@@ -140,7 +163,7 @@
             </form>
 
 
-            <div class="register-link">
+            <p class="create-account">
 
                 Don't have an account?
 
@@ -148,7 +171,7 @@
                     Create an account
                 </a>
 
-            </div>
+            </p>
 
         </div>
 

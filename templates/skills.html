@@ -1,39 +1,51 @@
 {% extends "base.html" %}
 
+{% block title %}
+My Skills - SkillExchange
+{% endblock %}
+
 {% block content %}
 
 <div class="skills-page">
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div>
-            <p class="page-label">MY LEARNING SPACE</p>
-            <h1>Manage My Skills</h1>
-            <p class="page-description">
-                Share what you know and discover skills you want to learn.
-            </p>
-        </div>
-    </section>
+    <!-- PAGE HEADER -->
+    <div class="skills-header">
+        <span class="skills-label">MY LEARNING SPACE</span>
+
+        <h1>Manage My Skills</h1>
+
+        <p>
+            Share what you know and discover skills you want to learn.
+        </p>
+    </div>
 
 
-    <!-- Add Skill Section -->
-    <section class="add-skill-card">
+    <!-- ADD SKILL CARD -->
+    <div class="add-skill-card">
 
-        <div class="section-title">
-            <div class="title-icon">＋</div>
+        <div class="add-skill-heading">
+            <div class="add-icon">+</div>
 
             <div>
                 <h2>Add a Skill</h2>
+
                 <p>
-                    Tell the community what you can teach or what you want to learn.
+                    Tell the community what you can teach
+                    or what you want to learn.
                 </p>
             </div>
         </div>
 
-        <form method="POST" class="skill-form">
 
-            <div class="form-group">
-                <label for="skill_name">Skill Name</label>
+        <form method="POST"
+              action="{{ url_for('skills') }}"
+              class="skill-form">
+
+            <div class="skill-input-group">
+
+                <label for="skill_name">
+                    Skill Name
+                </label>
 
                 <input
                     type="text"
@@ -42,13 +54,21 @@
                     placeholder="Example: Python, Java, UI Design"
                     required
                 >
+
             </div>
 
 
-            <div class="form-group">
-                <label for="skill_type">Skill Type</label>
+            <div class="skill-input-group">
 
-                <select id="skill_type" name="skill_type" required>
+                <label for="skill_type">
+                    Skill Type
+                </label>
+
+                <select
+                    id="skill_type"
+                    name="skill_type"
+                    required
+                >
 
                     <option value="teach">
                         I can teach this
@@ -59,32 +79,35 @@
                     </option>
 
                 </select>
+
             </div>
 
 
-            <button type="submit" class="add-skill-btn">
+            <button type="submit" class="add-skill-button">
                 Add Skill
             </button>
 
         </form>
 
-    </section>
+    </div>
 
 
-    <!-- Skills Section -->
-    <section class="skills-section">
+    <!-- SKILLS DISPLAY -->
+    <div class="skills-display">
 
-        <!-- Skills I Can Teach -->
-        <div class="skill-column">
 
-            <div class="skill-column-header">
+        <!-- TEACHING SKILLS -->
+        <div class="skills-section">
 
-                <div class="column-icon teach-icon">
-                    ↗
+            <div class="section-title">
+
+                <div class="section-icon teach-icon">
+                    ↑
                 </div>
 
                 <div>
                     <h2>I Can Teach</h2>
+
                     <p>
                         Skills you can share with other learners.
                     </p>
@@ -93,66 +116,65 @@
             </div>
 
 
-            <div class="skill-list">
+            {% if teaching %}
 
-                {% if teach_skills %}
+                <div class="skills-list">
 
-                    {% for skill in teach_skills %}
+                    {% for skill in teaching %}
 
-                        <div class="skill-card">
+                        <div class="skill-display-card">
 
-                            <div class="skill-card-content">
-
-                                <div class="skill-symbol">
-                                    ✓
-                                </div>
-
-                                <div>
-                                    <h3>{{ skill.skill_name }}</h3>
-                                    <span>Teaching</span>
-                                </div>
-
+                            <div class="skill-display-icon">
+                                ✓
                             </div>
+
+                            <div class="skill-display-name">
+                                {{ skill["skill_name"] }}
+                            </div>
+
+                            <span class="skill-badge teach-badge">
+                                Teaching
+                            </span>
 
                         </div>
 
                     {% endfor %}
 
-                {% else %}
+                </div>
 
-                    <div class="empty-state">
+            {% else %}
 
-                        <div class="empty-icon">
-                            +
-                        </div>
+                <div class="empty-skills">
 
-                        <h3>No teaching skills yet</h3>
-
-                        <p>
-                            Add a skill that you are confident teaching.
-                        </p>
-
+                    <div class="empty-icon">
+                        +
                     </div>
 
-                {% endif %}
+                    <h3>No teaching skills yet</h3>
 
-            </div>
+                    <p>
+                        Add a skill that you are confident teaching.
+                    </p>
+
+                </div>
+
+            {% endif %}
 
         </div>
 
 
+        <!-- LEARNING SKILLS -->
+        <div class="skills-section">
 
-        <!-- Skills I Want To Learn -->
-        <div class="skill-column">
+            <div class="section-title">
 
-            <div class="skill-column-header">
-
-                <div class="column-icon learn-icon">
-                    ↘
+                <div class="section-icon learn-icon">
+                    ↓
                 </div>
 
                 <div>
-                    <h2>I Want To Learn</h2>
+                    <h2>I Want to Learn</h2>
+
                     <p>
                         Skills you would like to learn from others.
                     </p>
@@ -161,73 +183,53 @@
             </div>
 
 
-            <div class="skill-list">
+            {% if learning %}
 
-                {% if learn_skills %}
+                <div class="skills-list">
 
-                    {% for skill in learn_skills %}
+                    {% for skill in learning %}
 
-                        <div class="skill-card">
+                        <div class="skill-display-card">
 
-                            <div class="skill-card-content">
-
-                                <div class="skill-symbol">
-                                    ★
-                                </div>
-
-                                <div>
-                                    <h3>{{ skill.skill_name }}</h3>
-                                    <span>Learning</span>
-                                </div>
-
+                            <div class="skill-display-icon">
+                                +
                             </div>
+
+                            <div class="skill-display-name">
+                                {{ skill["skill_name"] }}
+                            </div>
+
+                            <span class="skill-badge learn-badge">
+                                Learning
+                            </span>
 
                         </div>
 
                     {% endfor %}
 
-                {% else %}
+                </div>
 
-                    <div class="empty-state">
+            {% else %}
 
-                        <div class="empty-icon">
-                            +
-                        </div>
+                <div class="empty-skills">
 
-                        <h3>No learning skills yet</h3>
-
-                        <p>
-                            Add skills you would like to learn from the community.
-                        </p>
-
+                    <div class="empty-icon">
+                        +
                     </div>
 
-                {% endif %}
+                    <h3>No learning skills yet</h3>
 
-            </div>
+                    <p>
+                        Add a skill you would like to learn.
+                    </p>
+
+                </div>
+
+            {% endif %}
 
         </div>
 
-    </section>
-
-
-    <!-- Bottom Information -->
-    <section class="skill-tip">
-
-        <div class="tip-icon">
-            💡
-        </div>
-
-        <div>
-            <h3>Build your skill profile</h3>
-
-            <p>
-                Add more skills to increase your chances of finding
-                the right learning partner.
-            </p>
-        </div>
-
-    </section>
+    </div>
 
 </div>
 

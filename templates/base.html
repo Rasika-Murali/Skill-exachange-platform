@@ -12,6 +12,7 @@
         {% block title %}SkillExchange{% endblock %}
     </title>
 
+    <!-- Main CSS -->
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 
@@ -19,7 +20,9 @@
 
 <body>
 
-    <!-- NAVBAR -->
+    <!-- =========================
+         NAVBAR
+    ========================== -->
 
     <header class="navbar">
 
@@ -50,7 +53,8 @@
                         Profile
                     </a>
 
-                    <a href="{{ url_for('logout') }}" class="logout-link">
+                    <a href="{{ url_for('logout') }}"
+                       class="logout">
                         Logout
                     </a>
 
@@ -60,25 +64,31 @@
                         Login
                     </a>
 
-                    <a href="{{ url_for('register') }}" class="nav-button">
+                    <a href="{{ url_for('register') }}"
+                       class="nav-button">
                         Get Started
                     </a>
 
                 {% endif %}
 
             </nav>
+
         </div>
 
     </header>
 
 
-    <!-- PAGE CONTENT -->
+    <!-- =========================
+         PAGE CONTENT
+    ========================== -->
 
     {% block content %}
     {% endblock %}
 
 
-    <!-- FOOTER -->
+    <!-- =========================
+         FOOTER
+    ========================== -->
 
     <footer>
 
@@ -101,7 +111,8 @@
 
         <div class="footer-bottom">
 
-            © 2026 SkillExchange. All rights reserved.
+            © 2026 SkillExchange.
+            All rights reserved.
 
         </div>
 

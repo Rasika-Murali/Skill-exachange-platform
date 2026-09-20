@@ -335,23 +335,27 @@ def edit_profile():
 
     return render_template("edit_profile.html", user=user)
 
-
-#skills route
-
 @app.route("/skills", methods=["GET", "POST"])
 @login_required
 def skills():
 
+    connection = get_db_connection()
+
     if request.method == "POST":
 
-        skill_name = request.form["skill_name"]
+        skill_name = request.form["skill_name"].strip()
         skill_type = request.form["skill_type"]
 
-        connection = get_db_connection()
+        if not skill_name:
+            flash("Please enter a skill.")
+            connection.close()
+            return redirect(url_for("skills"))
 
+        # Check whether skill already exists
         skill = connection.execute("""
-            SELECT * FROM skills
-            WHERE skill_name = ?
+            SELECT *
+            FROM skills
+            WHERE LOWER(skill_name) = LOWER(?)
         """, (skill_name,)).fetchone()
 
         if skill:
@@ -367,8 +371,11 @@ def skills():
 
             skill_id = cursor.lastrowid
 
+
+        # Check whether this user already has this skill
         existing = connection.execute("""
-            SELECT * FROM user_skills
+            SELECT *
+            FROM user_skills
             WHERE user_id = ?
             AND skill_id = ?
             AND skill_type = ?
@@ -378,7 +385,12 @@ def skills():
             skill_type
         )).fetchone()
 
-        if not existing:
+
+        if existing:
+
+            flash("This skill is already added.")
+
+        else:
 
             connection.execute("""
                 INSERT INTO user_skills
@@ -394,16 +406,13 @@ def skills():
 
             flash("Skill added successfully.")
 
-        else:
-
-            flash("Skill already exists.")
 
         connection.close()
 
         return redirect(url_for("skills"))
 
-    connection = get_db_connection()
 
+    # Get teaching skills
     teaching = connection.execute("""
         SELECT skills.skill_name
         FROM skills
@@ -411,8 +420,13 @@ def skills():
         ON skills.id = user_skills.skill_id
         WHERE user_skills.user_id = ?
         AND user_skills.skill_type = 'teach'
-    """, (session["user_id"],)).fetchall()
+        ORDER BY skills.skill_name
+    """, (
+        session["user_id"],
+    )).fetchall()
 
+
+    # Get learning skills
     learning = connection.execute("""
         SELECT skills.skill_name
         FROM skills
@@ -420,9 +434,14 @@ def skills():
         ON skills.id = user_skills.skill_id
         WHERE user_skills.user_id = ?
         AND user_skills.skill_type = 'learn'
-    """, (session["user_id"],)).fetchall()
+        ORDER BY skills.skill_name
+    """, (
+        session["user_id"],
+    )).fetchall()
+
 
     connection.close()
+
 
     return render_template(
         "skills.html",
