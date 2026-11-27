@@ -376,17 +376,14 @@ select {
 .auth-container {
     width: 100%;
     max-width: 1300px;
-
-    margin: auto;
+    margin: 0 auto;
 
     display: grid;
-    grid-template-columns: 1fr 0.9fr;
+    grid-template-columns: minmax(0, 1.1fr) minmax(400px, 0.9fr);
 
-    gap: 80px;
-
+    gap: 55px;
     align-items: center;
 }
-
 
 /* =========================================================
    AUTH LEFT SIDE
@@ -488,42 +485,20 @@ select {
 /* =========================================================
    LOGIN / REGISTER CARD
 ========================================================= */
-
 .login-card {
     width: 100%;
+    max-width: 560px;
+    justify-self: end;
 
-    background: #f8fafc;
+    background: #ffffff;
+    color: #172033;
 
-    padding: 45px;
-
+    padding: 42px;
     border-radius: 20px;
+    border: 1px solid #e2e8f0;
 
-    border: 1px solid #dce4ee;
-
-    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
-
-    color: #172033;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
 }
-
-.login-header {
-    margin-bottom: 32px;
-}
-
-.login-header h2 {
-    color: #172033;
-
-    font-size: 34px;
-
-    margin-bottom: 8px;
-}
-
-.login-header p {
-    color: #64748b;
-
-    font-size: 16px;
-}
-
-
 /* =========================================================
    FORM
 ========================================================= */
@@ -2638,10 +2613,21 @@ footer {
         flex-direction: column;
     }
 
-    .auth-section,
-    .forgot-page {
-        padding: 50px 20px;
-    }
+    .auth-section {
+    min-height: calc(100vh - 92px);
+    padding: 55px 5%;
+
+    background:
+        radial-gradient(
+            circle at 15% 30%,
+            rgba(8, 175, 208, 0.08),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #0d172b, #17243a);
+
+    display: flex;
+    align-items: center;
+}
 
     .login-card,
     .forgot-card {
@@ -2701,6 +2687,43 @@ footer {
     .profile-card,
     .edit-profile-card {
         padding: 25px 20px;
+    }
+}
+
+/* LOGIN PAGE RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .login-card {
+        max-width: 650px;
+        justify-self: center;
+    }
+
+    .auth-info h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-section {
+        padding: 35px 5%;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .auth-info h1 {
+        font-size: 38px;
+    }
+
+    .form-options {
+        gap: 12px;
+        flex-wrap: wrap;
     }
 }
 

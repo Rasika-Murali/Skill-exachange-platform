@@ -618,6 +618,5 @@ def reject_request(request_id):
     return redirect(url_for("requests"))
 
 #starts the Flask application
-
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=False)
