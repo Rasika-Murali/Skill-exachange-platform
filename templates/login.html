@@ -1,123 +1,101 @@
-
 {% extends "base.html" %}
 
 {% block title %}Login - SkillExchange{% endblock %}
 
 {% block content %}
 
-<section class="login-page">
+<section class="auth-section">
+    <div class="auth-container">
 
-    <!-- LEFT SIDE -->
-    <div class="login-left">
+        <!-- LEFT SIDE -->
+        <div class="auth-info">
 
-        <div class="login-intro">
-            <span class="login-tag">WELCOME TO SKILLEXCHANGE</span>
+            <span class="small-label">WELCOME TO SKILLEXCHANGE</span>
 
             <h1>
                 Welcome <br>
                 <span>back.</span>
             </h1>
 
-            <p class="login-description">
+            <p>
                 Continue your learning journey. Connect with people,
                 exchange skills, and grow together.
             </p>
+
+            <div class="auth-points">
+
+                <div class="auth-point">
+                    <div class="point-number">01</div>
+                    <div>
+                        <strong>Learn</strong>
+                        <p>Discover skills from others.</p>
+                    </div>
+                </div>
+
+                <div class="auth-point">
+                    <div class="point-number">02</div>
+                    <div>
+                        <strong>Teach</strong>
+                        <p>Share what you already know.</p>
+                    </div>
+                </div>
+
+                <div class="auth-point">
+                    <div class="point-number">03</div>
+                    <div>
+                        <strong>Connect</strong>
+                        <p>Meet people with similar interests.</p>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
-        <div class="login-features">
-
-            <div class="login-feature">
-                <div class="feature-number">01</div>
-                <div>
-                    <h3>Learn</h3>
-                    <p>Discover skills from others.</p>
-                </div>
-            </div>
-
-            <div class="login-feature">
-                <div class="feature-number">02</div>
-                <div>
-                    <h3>Teach</h3>
-                    <p>Share what you already know.</p>
-                </div>
-            </div>
-
-            <div class="login-feature">
-                <div class="feature-number">03</div>
-                <div>
-                    <h3>Connect</h3>
-                    <p>Meet people with similar interests.</p>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- RIGHT SIDE LOGIN CARD -->
-    <div class="login-right">
-
+        <!-- RIGHT SIDE -->
         <div class="login-card">
 
-            <div class="login-card-heading">
+            <div class="login-header">
                 <h2>Welcome back</h2>
                 <p>Login to your SkillExchange account</p>
             </div>
 
             <form method="POST" action="{{ url_for('login') }}">
 
-                <div class="login-form-group">
+                <div class="form-group">
                     <label for="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        placeholder="Enter your email"
-                        autocomplete="email"
-                        required>
+                    <input type="email" id="email" name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email" required>
                 </div>
 
-                <div class="login-form-group">
+                <div class="form-group">
                     <label for="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        name="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required>
+                    <input type="password" id="password" name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password" required>
                 </div>
 
-                <div class="login-options">
-
-                    <label class="remember-option">
+                <div class="form-options">
+                    <label class="remember">
                         <input type="checkbox" name="remember">
                         <span>Remember me</span>
                     </label>
 
-                    <a href="{{ url_for('forgot_password') }}">
-                        Forgot password?
-                    </a>
-
+                    <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
                 </div>
 
-                <button type="submit" class="login-submit">
-                    Login
-                </button>
+                <button type="submit" class="login-button">Login</button>
 
             </form>
 
-            <div class="login-register">
+            <div class="register-link">
                 Don't have an account?
-                <a href="{{ url_for('register') }}">
-                    Create an account
-                </a>
+                <a href="{{ url_for('register') }}">Create an account</a>
             </div>
 
         </div>
 
     </div>
-
 </section>
 
 {% endblock %}

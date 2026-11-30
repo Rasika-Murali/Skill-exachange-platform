@@ -77,6 +77,19 @@
 
     </header>
 
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="toast-container">
+      {% for category, message in messages %}
+        <div class="toast toast-{{ category }}">
+          <span>{{ message }}</span>
+          <button type="button" class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
 
     <!-- =========================
          PAGE CONTENT
@@ -123,6 +136,15 @@
 
     <script src="{{ url_for('static', filename='script.js') }}">
     </script>
+
+<script>
+  document.querySelectorAll(".toast").forEach(function (toast) {
+    setTimeout(function () {
+      toast.classList.add("toast-hide");
+      setTimeout(function () { toast.remove(); }, 400);
+    }, 4000);
+  });
+</script>
 
 </body>
 

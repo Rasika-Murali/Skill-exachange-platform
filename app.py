@@ -99,17 +99,21 @@ def register():
 
     if request.method == "POST":
 
-        name = request.form["name"]
-        email = request.form["email"]
-        password = request.form['password']
+        name = request.form["name"].strip()
+        email = request.form["email"].strip().lower()
+        password = request.form["password"]
+        college = request.form.get("college", "").strip()
+        bio = request.form.get("bio", "").strip()
+
+        if len(password) < 8:
+            flash("Password must contain at least 8 characters.", "error")
+            return render_template("register.html")
+
         hashedpassword = generate_password_hash(password)
-        college = request.form["college"]
-        bio = request.form["bio"]
 
         connection = get_db_connection()
 
         try:
-
             connection.execute("""
                 INSERT INTO users
                 (name, email, password, college, bio)
@@ -118,16 +122,13 @@ def register():
 
             connection.commit()
 
-            flash("Registration successful! Please login.")
-
+            flash("Account created successfully! Please login.", "success")
             return redirect(url_for("login"))
 
         except sqlite3.IntegrityError:
-
-            flash("Email already registered.")
+            flash("Email already registered.", "error")
 
         finally:
-
             connection.close()
 
     return render_template("register.html")
@@ -137,26 +138,22 @@ def register():
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        email = request.form['email']
+        email = request.form['email'].strip().lower()
         password = request.form['password']
 
-        conn = sqlite3.connect('database.db')
-        conn.row_factory = sqlite3.Row
-        cursor = conn.cursor()
-
-        cursor.execute(
-            "SELECT * FROM users WHERE email = ?",
+        conn = get_db_connection()
+        user = conn.execute(
+            "SELECT * FROM users WHERE LOWER(email) = ?",
             (email,)
-        )
-
-        user = cursor.fetchone()
+        ).fetchone()
         conn.close()
 
         if user and check_password_hash(user['password'], password):
             session['user_id'] = user['id']
+            flash("Logged in successfully!", "success")
             return redirect(url_for('dashboard'))
 
-        flash('Invalid email or password')
+        flash('Invalid email or password.', 'error')
 
     return render_template('login.html')
 
